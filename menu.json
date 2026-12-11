@@ -1,29 +1,53 @@
 {
-  "schema": 1,
+  "schema": 2,
   "date": "2026-12-11",
-  "generated_at": 1797023797,
+  "generated_at": 1797026278,
   "venues": [
     {
       "name": "Dining Hall",
       "source": "https://www.southern.edu/administration/food/index.html",
-      "status": "dated",
-      "items": [
-        "Pizza",
-        "Haystack Bar",
-        "Rice Bar",
-        "Salad Bar"
-      ]
+      "meals": {
+        "lunch": {
+          "status": "dated",
+          "items": [
+            "Pizza",
+            "Haystack Bar",
+            "Rice Bar",
+            "Salad Bar"
+          ]
+        },
+        "supper": {
+          "status": "dated",
+          "items": [
+            "Chicken Nuggets",
+            "Potato Wedges",
+            "Sweet Potato Wedges",
+            "Normandy Vegetable Blend",
+            "Salad Bar"
+          ]
+        }
+      }
     },
     {
       "name": "The Garden",
-      "status": "posted",
-      "items": [
-        "Posted menu only",
-        "Burritos",
-        "Rice, Beans, Tofu, veggies",
-        "Side of Salsa, and fruit"
-      ],
-      "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/26Decw2.jpg"
+      "meals": {
+        "lunch": {
+          "status": "posted",
+          "items": [
+            "Burritos",
+            "Rice, Beans, Tofu, veggies",
+            "Side of Salsa, and fruit"
+          ],
+          "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/26Decw2.jpg"
+        },
+        "supper": {
+          "status": "unavailable",
+          "items": [
+            "No supper listed"
+          ],
+          "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf"
+        }
+      }
     }
   ]
 }

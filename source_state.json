@@ -1,33 +1,64 @@
 {
-  "sha256": "9a77cc1a7c1eb706fa5265514ef0f1dfec7db0df6447a2f8b29f7eb87457e3df",
-  "first_seen": "2026-12-11",
-  "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/26Decw2.jpg",
-  "days": {
-    "MONDAY": [
-      "SW Pesto Pasta",
-      "Pesto sauce with Corn, Grilled chickpeas,",
-      "tomatoes, steamed veggies,",
-      "Bread *GF OPT"
-    ],
-    "TUESDAY": [
-      "Korean Mock Beef Plate",
-      "Soy Meat, Rice, Kimvhi, vegetables,",
-      "Sauce *GF"
-    ],
-    "WEDNESDAY": [
-      "Broccoli soup/ Veggie Sandwich",
-      "House broccoli soup,",
-      "Vegetable sandwich, side of fruit"
-    ],
-    "THURSDAY": [
-      "Cuban Bowl",
-      "Rice, Beans, plantains",
-      "salad, pineapple pico *GF"
-    ],
-    "FRIDAY": [
-      "Burritos",
-      "Rice, Beans, Tofu, veggies",
-      "Side of Salsa, and fruit"
-    ]
+  "lunch": {
+    "sha256": "9a77cc1a7c1eb706fa5265514ef0f1dfec7db0df6447a2f8b29f7eb87457e3df",
+    "first_seen": "2026-12-11",
+    "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/26Decw2.jpg",
+    "days": {
+      "MONDAY": [
+        "SW Pesto Pasta",
+        "Pesto sauce with Corn, Grilled chickpeas,",
+        "tomatoes, steamed veggies,",
+        "Bread *GF OPT"
+      ],
+      "TUESDAY": [
+        "Korean Mock Beef Plate",
+        "Soy Meat, Rice, Kimvhi, vegetables,",
+        "Sauce *GF"
+      ],
+      "WEDNESDAY": [
+        "Broccoli soup/ Veggie Sandwich",
+        "House broccoli soup,",
+        "Vegetable sandwich, side of fruit"
+      ],
+      "THURSDAY": [
+        "Cuban Bowl",
+        "Rice, Beans, plantains",
+        "salad, pineapple pico *GF"
+      ],
+      "FRIDAY": [
+        "Burritos",
+        "Rice, Beans, Tofu, veggies",
+        "Side of Salsa, and fruit"
+      ]
+    },
+    "parser_version": 2
+  },
+  "supper": {
+    "sha256": "39a9c7ecf6d05a1b7cf580c6fddb8192e9e6789a2f26336ada944b093dce1f1f",
+    "first_seen": "2026-12-11",
+    "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf",
+    "days": {
+      "MONDAY": [
+        "Buddha Bowl Quinoa, Kale, Red",
+        "Cabbage, Carrots, Sweet Potatoes",
+        "Chickpeas, Cucumber",
+        "Sunflower sauce"
+      ],
+      "TUESDAY": [
+        "Pesto and cheese Sandwich",
+        "Tomato Soup"
+      ],
+      "WEDNESDAY": [
+        "Macaroni and cheese",
+        "Baked beans",
+        "Braised cabbage"
+      ],
+      "THURSDAY": [
+        "Taco",
+        "Refried Beans",
+        "Salsa"
+      ]
+    },
+    "parser_version": 2
   }
 }
