@@ -1,5 +1,5 @@
-"""Extract dated Dining Hall lunch and OCR the Garden's posted weekday lunch."""
-import hashlib, io, json, re, unicodedata
+"""Extract lunch and supper for both locations, using Eastern local dates."""
+import hashlib, io, json, re, unicodedata, subprocess, tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
@@ -26,7 +26,7 @@ def clean(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
     return re.sub(r'\s+', ' ', s).strip()[:140]
 
-def hall_lunch(html, day):
+def hall_meal(html, day, meal="lunch"):
     soup = BeautifulSoup(html, 'html.parser')
     for box in soup.select('div.wysiwyg'):
         lines = [clean(x) for x in box.get_text('\n', strip=True).splitlines() if clean(x)]
@@ -36,25 +36,25 @@ def hall_lunch(html, day):
         if datetime.strptime(date_line, '%B %d, %Y').date() != day:
             continue
         try:
-            start = next(i for i,x in enumerate(lines) if x.lower() == 'lunch') + 1
+            start = next(i for i,x in enumerate(lines) if x.lower() == meal) + 1
         except StopIteration:
-            return {'status':'unavailable', 'items':['Lunch not listed']}
+            return {'status':'unavailable', 'items':['No '+meal+' listed']}
         items=[]
         for line in lines[start:]:
-            if re.search(r'^(supper|dinner|grab|no grab)', line, re.I):
+            if re.search(r'^(breakfast|lunch|supper|dinner|grab|no grab)', line, re.I):
                 break
             if re.search(r'\d.*(?:a\.m\.|p\.m\.|am\b|pm\b)',line,re.I):
                 continue
             items.append(line)
         if not items:
-            return {'status':'unavailable','items':['Lunch not listed']}
+            return {'status':'unavailable','items':['No '+meal+' listed']}
         return {'status':'dated','items':items[:40]}
     return {'status':'unavailable','items':['Today not posted']}
 
-def garden_days(text):
+def garden_days(text, expected=DAYS):
     # Fail closed if the image layout no longer yields all five weekday headings.
-    matches=list(re.finditer(r'^\s*(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s*$',text,re.M))
-    if [m.group(1) for m in matches] != DAYS:
+    matches=list(re.finditer(r'^\s*(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY)\s*$',text,re.M | re.I))
+    if [m.group(1).upper() for m in matches] != expected:
         raise ValueError('Garden weekday headings not recognized')
     result={}
     for i,m in enumerate(matches):
@@ -72,53 +72,77 @@ def garden_days(text):
             lines.append(line)
         if not lines:
             raise ValueError('Empty Garden day')
-        result[m.group(1)]=lines[:20]
+        result[m.group(1).upper()]=lines[:20]
     return result
 
+def garden_text(data):
+    if data.startswith(b'%PDF'):
+        with tempfile.TemporaryDirectory() as tmp:
+            src=Path(tmp)/'menu.pdf'; src.write_bytes(data)
+            text=subprocess.check_output(['pdftotext','-layout',str(src),'-'], timeout=30).decode()
+            if len(text.strip())>50:
+                return text
+            subprocess.run(['pdftoppm','-f','1','-singlefile','-png','-r','180',str(src),str(Path(tmp)/'page')],check=True,timeout=40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            return pytesseract.image_to_string(Image.open(Path(tmp)/'page.png'))
+    return pytesseract.image_to_string(Image.open(io.BytesIO(data)))
+
+def missing(meal):
+    return {'status':'unavailable','items':['No '+meal+' listed']}
+
+def garden_meal(soup, day, meal, old):
+    link=next(a for a in soup.find_all('a',href=True) if ('weekly '+meal+' menu') in a.get_text(' ',strip=True).lower())
+    url=urljoin(GARDEN,link['href'])
+    if not url.startswith('https://www.southern.edu/'):
+        raise ValueError('Unexpected menu host')
+    data=fetch(url)
+    digest=hashlib.sha256(data).hexdigest()
+    unchanged=old.get('sha256')==digest
+    first_seen=old.get('first_seen',day.isoformat()) if unchanged else day.isoformat()
+    # Supper source currently lists Monday-Thursday; lunch lists Monday-Friday.
+    expected=DAYS if meal=='lunch' else DAYS[:4]
+    if unchanged and old.get('days') and old.get('parser_version')==2:
+        days=old['days']
+    else:
+        text=garden_text(data)
+        # Allow a Friday supper if the source begins listing it in the future.
+        if meal=='supper' and re.search(r'^\s*FRIDAY\s*$',text,re.M|re.I): expected=DAYS
+        days=garden_days(text,expected)
+    state={'sha256':digest,'first_seen':first_seen,'source':url,'days':days,'parser_version':2}
+    weekday=day.strftime('%A').upper()
+    if weekday not in days:
+        result=missing(meal)
+    elif (day-datetime.fromisoformat(first_seen).date()).days>=8:
+        result={'status':'unavailable','items':['Menu not updated','Check school site']}
+    else:
+        result={'status':'posted','items':days[weekday]}
+    result['source']=url
+    return result,state
+
 def main():
-    now=datetime.now(ZoneInfo('America/New_York'))
-    day=now.date()
-    result={'schema':1,'date':day.isoformat(),'generated_at':int(now.timestamp()),'venues':[]}
+    now=datetime.now(ZoneInfo('America/New_York')); day=now.date()
+    result={'schema':2,'date':day.isoformat(),'generated_at':int(now.timestamp()),'venues':[]}
     old=json.loads(STATE.read_text()) if STATE.exists() else {}
-    state=dict(old)
-    try:
-        hall=hall_lunch(fetch(HALL),day)
+    state={}
+    try: hall_html=fetch(HALL)
     except Exception as e:
-        print('Dining Hall fetch failed:',type(e).__name__,str(e))
-        hall={'status':'unavailable','items':['Menu fetch error']}
-    result['venues'].append(dict(name='Dining Hall',source=HALL,**hall))
-    try:
-        soup=BeautifulSoup(fetch(GARDEN),'html.parser')
-        link=next(a for a in soup.find_all('a',href=True) if 'weekly lunch menu' in a.get_text(' ',strip=True).lower())
-        url=urljoin(GARDEN,link['href'])
-        if not url.startswith('https://www.southern.edu/'):
-            raise ValueError('Unexpected menu host')
-        data=fetch(url)
-        digest=hashlib.sha256(data).hexdigest()
-        unchanged=old.get('sha256')==digest
-        first_seen=old.get('first_seen',day.isoformat()) if unchanged else day.isoformat()
-        state={'sha256':digest,'first_seen':first_seen,'source':url}
-        if unchanged and old.get('days'):
-            days=old['days']
-        else:
-            image=Image.open(io.BytesIO(data))
-            days=garden_days(pytesseract.image_to_string(image))
-        state['days']=days
-        age=(day-datetime.fromisoformat(first_seen).date()).days
-        if age>=8:
-            garden={'status':'unavailable','items':['Posted menu old','Check school site']}
-        elif day.weekday()>=5:
-            garden={'status':'unavailable','items':['No weekend menu']}
-        else:
-            garden={'status':'posted','items':['Posted menu only']+days[DAYS[day.weekday()]]}
-        garden['source']=url
-    except Exception as e:
-        print('Garden extraction failed:',type(e).__name__,str(e))
-        garden={'status':'unavailable','items':['Menu read error','Check school site'],'source':GARDEN}
-    result['venues'].append(dict(name='The Garden',**garden))
+        print('Dining Hall fetch failed:',type(e).__name__); hall_html=None
+    hall={}
+    for meal in ['lunch','supper']:
+        hall[meal]=hall_meal(hall_html,day,meal) if hall_html else {'status':'unavailable','items':['Menu fetch error']}
+    result['venues'].append({'name':'Dining Hall','source':HALL,'meals':hall})
+    try: soup=BeautifulSoup(fetch(GARDEN),'html.parser')
+    except Exception: soup=None
+    garden={}
+    for meal in ['lunch','supper']:
+        try:
+            garden[meal],state[meal]=garden_meal(soup,day,meal,old.get(meal,{}))
+        except Exception as e:
+            print('Garden',meal,'extraction failed:',type(e).__name__,str(e))
+            garden[meal]={'status':'unavailable','items':['Menu read error','Check school site']}
+            state[meal]=old.get(meal,{})
+    result['venues'].append({'name':'The Garden','meals':garden})
     OUT.write_text(json.dumps(result,indent=2)+'\n')
     STATE.write_text(json.dumps(state,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 
-if __name__=='__main__':
-    main()
+if __name__=='__main__': main()
