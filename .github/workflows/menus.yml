@@ -20,8 +20,10 @@ jobs:
       - name: Install OCR and Python packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr
+          sudo apt-get install -y tesseract-ocr poppler-utils
           python -m pip install -r requirements.txt
+      - name: Test menu extraction
+        run: python -m unittest -v
       - name: Read menus
         run: python update_menu.py
       - name: Save menu feed
