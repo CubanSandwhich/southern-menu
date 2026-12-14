@@ -1,21 +1,16 @@
 {
   "schema": 2,
-  "date": "2026-12-12",
-  "generated_at": 1797127516,
+  "date": "2026-12-13",
+  "generated_at": 1797213616,
   "venues": [
     {
       "name": "Dining Hall",
       "source": "https://www.southern.edu/administration/food/index.html",
       "meals": {
         "lunch": {
-          "status": "dated",
+          "status": "unavailable",
           "items": [
-            "Gouda Manicotti",
-            "Vegan Vegetable Pasta",
-            "Vegetables",
-            "Rice",
-            "Beans/Lentils",
-            "Salad"
+            "No lunch listed"
           ]
         },
         "supper": {
