@@ -1,22 +1,38 @@
 {
   "schema": 2,
-  "date": "2026-12-13",
-  "generated_at": 1797213616,
+  "date": "2026-12-15",
+  "generated_at": 1797320744,
   "venues": [
     {
       "name": "Dining Hall",
       "source": "https://www.southern.edu/administration/food/index.html",
       "meals": {
         "lunch": {
-          "status": "unavailable",
+          "status": "dated",
           "items": [
-            "No lunch listed"
+            "Glazed Meatloaf",
+            "Beef n Gravy",
+            "Rosemary Red Potatoes",
+            "Sweet Potato Casserole",
+            "Corn",
+            "Carrots",
+            "Red Lentils",
+            "Deck #3",
+            "Potatoes",
+            "Brown Rice",
+            "Macaroni n Cheese",
+            "Haystack Bar",
+            "Rice Bar",
+            "Salad Bar"
           ]
         },
         "supper": {
-          "status": "unavailable",
+          "status": "dated",
           "items": [
-            "No supper listed"
+            "Nacho Bar",
+            "Haystack Bar",
+            "Rice Bar",
+            "Salad Bar"
           ]
         }
       }
@@ -27,14 +43,15 @@
         "lunch": {
           "status": "unavailable",
           "items": [
-            "No lunch listed"
-          ],
-          "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/26Decw2.jpg"
+            "Menu read error",
+            "Check school site"
+          ]
         },
         "supper": {
-          "status": "unavailable",
+          "status": "posted",
           "items": [
-            "No supper listed"
+            "Pesto and cheese Sandwich",
+            "Tomato Soup"
           ],
           "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf"
         }
