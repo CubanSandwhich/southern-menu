@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-15",
-  "generated_at": 1797320744,
+  "generated_at": 1797396477,
   "venues": [
     {
       "name": "Dining Hall",
@@ -30,6 +30,7 @@
           "status": "dated",
           "items": [
             "Nacho Bar",
+            "Potato Skins",
             "Haystack Bar",
             "Rice Bar",
             "Salad Bar"
