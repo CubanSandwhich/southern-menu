@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-16",
-  "generated_at": 1797451047,
+  "date": "2026-12-17",
+  "generated_at": 1797525693,
   "venues": [
     {
       "name": "Dining Hall",
@@ -10,8 +10,9 @@
         "lunch": {
           "status": "dated",
           "items": [
-            "Pasta Day",
-            "Broccoli",
+            "Chicken Nuggets",
+            "Macaroni n Cheese",
+            "Vegetables",
             "Deck #3",
             "Potatoes",
             "Brown Rice",
@@ -24,12 +25,12 @@
         "supper": {
           "status": "dated",
           "items": [
-            "Lemon Chicke Puffsa",
-            "Potato Wedges",
-            "Cheese Curds",
-            "Vegetables",
-            "Rice",
-            "Beans",
+            "Sweet Potatoes",
+            "Potato Bar",
+            "Tater Skins",
+            "Chili",
+            "Queso",
+            "Broccoli",
             "Haystack Bar",
             "Rice Bar",
             "Salad Bar"
@@ -50,9 +51,9 @@
         "supper": {
           "status": "posted",
           "items": [
-            "Macaroni and cheese",
-            "Baked beans",
-            "Braised cabbage"
+            "Taco",
+            "Refried Beans",
+            "Salsa"
           ],
           "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf"
         }
