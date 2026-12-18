@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-17",
-  "generated_at": 1797525693,
+  "date": "2026-12-18",
+  "generated_at": 1797610926,
   "venues": [
     {
       "name": "Dining Hall",
@@ -10,30 +10,14 @@
         "lunch": {
           "status": "dated",
           "items": [
-            "Chicken Nuggets",
-            "Macaroni n Cheese",
-            "Vegetables",
-            "Deck #3",
-            "Potatoes",
-            "Brown Rice",
-            "Macaroni n Cheese",
-            "Haystack Bar",
-            "Rice Bar",
-            "Salad Bar"
+            "Pizza",
+            "Salad"
           ]
         },
         "supper": {
-          "status": "dated",
+          "status": "unavailable",
           "items": [
-            "Sweet Potatoes",
-            "Potato Bar",
-            "Tater Skins",
-            "Chili",
-            "Queso",
-            "Broccoli",
-            "Haystack Bar",
-            "Rice Bar",
-            "Salad Bar"
+            "No supper listed"
           ]
         }
       }
@@ -49,11 +33,9 @@
           ]
         },
         "supper": {
-          "status": "posted",
+          "status": "unavailable",
           "items": [
-            "Taco",
-            "Refried Beans",
-            "Salsa"
+            "No supper listed"
           ],
           "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf"
         }
