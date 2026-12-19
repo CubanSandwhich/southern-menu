@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-18",
-  "generated_at": 1797610926,
+  "date": "2026-12-19",
+  "generated_at": 1797694205,
   "venues": [
     {
       "name": "Dining Hall",
@@ -10,7 +10,10 @@
         "lunch": {
           "status": "dated",
           "items": [
-            "Pizza",
+            "Chef's Choice",
+            "Vegetables",
+            "Rice",
+            "Beans",
             "Salad"
           ]
         },
