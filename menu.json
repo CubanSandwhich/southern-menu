@@ -1,20 +1,16 @@
 {
   "schema": 2,
-  "date": "2026-12-19",
-  "generated_at": 1797709984,
+  "date": "2026-12-20",
+  "generated_at": 1797781393,
   "venues": [
     {
       "name": "Dining Hall",
       "source": "https://www.southern.edu/administration/food/index.html",
       "meals": {
         "lunch": {
-          "status": "dated",
+          "status": "unavailable",
           "items": [
-            "Chef's Choice",
-            "Vegetables",
-            "Rice",
-            "Beans",
-            "Salad"
+            "No lunch listed"
           ]
         },
         "supper": {
