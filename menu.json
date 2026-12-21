@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-20",
-  "generated_at": 1797797365,
+  "date": "2026-12-21",
+  "generated_at": 1797882672,
   "venues": [
     {
       "name": "Dining Hall",
@@ -34,7 +34,8 @@
         "supper": {
           "status": "unavailable",
           "items": [
-            "No supper listed"
+            "Menu not updated",
+            "Check school site"
           ],
           "source": "https://www.southern.edu/administration/food/doc/thegardenmenu/decw2.pdf"
         }
